@@ -13,6 +13,7 @@ node dist/index.js
 
 
 docker build --network=host  -f Dockerfile.t -t sample-node .   (because of npx prisma migrate dev)
+(# while building we use DATABASE_URL=postgresql://postgres:password@localhost:5432/postgres because )
 docker network create sample-network
 # run postgres
     docker run --name postgres -p 5432:5432 --network sample-network -e POSTGRES_PASSWORD=password  -d postgres
@@ -25,3 +26,5 @@ docker run -e DATABASE_URL=postgresql://postgres:password@postgres:5432/postgres
 # above setup is good if we dont want docker compose
 ---docker-compose:
 docker-compose up
+docker compose up --build
+(previously migrated the db during build so postgres should be in running before building the project so now changed the start script as combining migration and starting the project in package.json then when image is started running then that script gets run not during the build )

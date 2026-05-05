@@ -1,0 +1,25 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=password
+    
+  simple-node:
+    build:
+      network: host
+      context: ./
+      dockerfile: Dockerfile.t
+    
+          
+
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/postgres
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    
